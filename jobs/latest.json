@@ -9,14 +9,24 @@
     "deadline": "2026-12-21",
     "note": "MA Digital Media Production 실기 학위논문 지도. 관련 분야 박사 필수, HE 교육 경력. 정규 0.15 FTE, 2027년 1월 시작. 스폰서십 불명(0.15 FTE라 기준 급여 미달 가능)"
   },
-  "aup-2026-1": {
-    "id": "aup-2026-1",
+  "cardiff-jomec-2026-1": {
+    "id": "cardiff-jomec-2026-1",
     "strand": "영국 강의직",
     "region": "영국",
-    "title": "Arts University Plymouth Lecturer (Photography & Media)",
-    "url": "https://www.jobs.ac.uk/job/DTW161/lecturer-photography-and-media",
-    "posted": "2026-12-07",
-    "deadline": "2026-12-13",
-    "note": "BA Photography와 미디어 과정. 스틸과 무빙이미지 렌즈 기반 실천, 콘텐츠 제작. BA와 MA 요구, 박사 불요, HE 교육 경력 필수. 정규 시간제(FTE 0.4 상당). 면접 1월 7일. 스폰서십 불명"
+    "title": "Cardiff University Senior Lecturer in Creative Industries",
+    "url": "https://www.jobs.ac.uk/job/DTX860/senior-lecturer-in-creative-industries",
+    "posted": "2026-12-10",
+    "deadline": "2027-01-10",
+    "note": "저널리즘·미디어·문화학부, 교육과 연구 트랙. 2027년 가을 신설 BA Creative Industries를 이끌 사람. 정규 전일제 Grade 8. 박사와 HEA 요구는 공고 본문에 없음. 스폰서십 불명"
+  },
+  "ua92-media-2026-1": {
+    "id": "ua92-media-2026-1",
+    "strand": "영국 강의직",
+    "region": "영국",
+    "title": "UA92 Associate Lecturers in Sport and Media",
+    "url": "https://www.jobs.ac.uk/job/DTX868/associate-lecturers-in-sport-and-media",
+    "posted": "2026-12-11",
+    "deadline": "2027-01-29",
+    "note": "맨체스터, 시간급 풀 모집. 미디어 쪽에 영상 제작과 편집, 멀티미디어 스토리텔링, 소셜미디어 포함. 6주 단위 모듈, 시수 보장 없음. 박사 불요. 스폰서십 불명"
   }
 }}
