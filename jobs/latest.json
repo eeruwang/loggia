@@ -1,1 +1,22 @@
-{"set": {}}
+{"set": {
+  "rca-viscom-2026-1": {
+    "id": "rca-viscom-2026-1",
+    "strand": "영국 강의직",
+    "region": "영국",
+    "title": "RCA Associate Lecturer, Visual Communication (Maternity cover, 0.5FTE, FTC)",
+    "url": "https://www.jobs.ac.uk/job/DTY644/associate-lecturer-visual-communication-maternity-cover-05fte-ftc",
+    "posted": "2026-12-14",
+    "deadline": "2027-01-03",
+    "note": "석사과정 교육과 튜토리얼. 사운드, 텍스트, 코드, 머신러닝을 다루는 실천 우대. 관련 학위와 교육 경력 요구, 박사와 HEA 요건 없음. 2027년 4월 초 시작 최대 12개월 0.5FTE. 스폰서십 불명"
+  },
+  "ucl-ioe-2026-1": {
+    "id": "ucl-ioe-2026-1",
+    "strand": "영국 강의직",
+    "region": "영국",
+    "title": "UCL IOE Lecturer (Teaching) in Digital Media: Production (0.15 FTE)",
+    "url": "https://www.jobs.ac.uk/job/DTW835/lecturer-teaching-in-digital-media-production-015-fte",
+    "posted": "2026-12-07",
+    "deadline": "2026-12-21",
+    "note": "MA Digital Media Production 실기 학위논문 지도. 관련 분야 박사 필수, HE 교육 경력. 정규 0.15 FTE, 2027년 1월 시작. 스폰서십 불명(0.15 FTE라 기준 급여 미달 가능)"
+  }
+}}
