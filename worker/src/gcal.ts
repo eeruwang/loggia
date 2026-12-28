@@ -319,10 +319,10 @@ interface Want {
   from: string | null;     // 시작일
   to: string | null;       // 끝날 (하루짜리면 시작일과 같다)
   desc: string;
-  rule?: string;
+  rule?: string;           // 되풀이 규칙. 여러 줄이면 줄바꿈으로 잇는다
   item?: string;           // 할 일과 항목 마감
   lab?: string;            // 제목 머리에 보일 항목 이름
-  venue?: string;          // 낼 곳 마감
+  venue?: string;          // 낼 곳 마감. 항목 마감에 붙으면 같은 날로 합친 낼 곳
   t?: string;              // 할 일의 글
 }
 
@@ -375,6 +375,28 @@ async function wanted(d: Any, today: string) {
       from: y.start, to: y.start, desc: r.note || '', rule: y.rule,
     });
   }
+  /* 같은 마감이 두 번 보이지 않게 한다.
+     항목의 마감과 그 항목이 겨누는 낼 곳의 마감이 같은 날이면 낼 곳 쪽을 뺀다.
+     항목 마감 일정의 날짜를 옮기면 낼 곳의 마감도 함께 옮긴다.
+     해마다 일정이 그해 마감과 같은 날에 떨어지면 그 한 회만 빼 둔다. */
+  const taken = new Map<string, string>();     // 낼 곳 → 그 마감이 보이는 날
+  for (const it of items.values()) {
+    const w = want.get(`due:${it.id}`);
+    const vw = it.venue ? want.get(`vdue:${it.venue}`) : undefined;
+    if (w && vw && vw.from === w.from) {
+      want.delete(`vdue:${it.venue}`);
+      w.venue = it.venue;
+    }
+    if (w && it.venue) taken.set(it.venue, w.from!);
+  }
+  for (const [k, w] of want) {
+    if (w.kind === 'vdue' && w.venue && !taken.has(w.venue)) taken.set(w.venue, w.from!);
+    if (w.kind !== 'rep') continue;
+    const vid = k.slice(4, k.indexOf(':', 4));
+    if (taken.get(vid) === w.from) {
+      w.rule = `${w.rule}\nEXDATE;VALUE=DATE:${w.from!.replace(/-/g, '')}`;
+    }
+  }
   return { want, items };
 }
 
@@ -388,7 +410,7 @@ function body(k: string, w: Want, withReminders: boolean): Any {
     transparency: 'transparent',
     extendedProperties: { private: { loggia: k } },
   };
-  if (w.rule) b.recurrence = [w.rule];
+  if (w.rule) b.recurrence = w.rule.split('\n');
   if (withReminders) {
     b.reminders = { useDefault: false, overrides: w.kind === 'todo' ? REMIND_TODO : REMIND_DUE };
   }
@@ -399,7 +421,7 @@ function body(k: string, w: Want, withReminders: boolean): Any {
 const snap = (ev: Any) => {
   const sp = span(ev);
   return { s: ev.summary || '', f: sp.from, e: sp.to, d: ev.description || '',
-           r: (ev.recurrence || []).join(';') };
+           r: (ev.recurrence || []).join('\n') };
 };
 const snapOfWant = (w: Want) => ({
   s: w.summary, f: w.from, e: w.to, d: w.desc, r: w.rule || '' });
@@ -610,7 +632,8 @@ export async function gcSync(env: GCEnv): Promise<string> {
       if ((w.kind === 'due' || w.kind === 'vdue') && now.f && now.f !== goal.f) {
         // 마감 날짜를 옮겼다. 제목과 설명은 판을 따른다
         if (w.kind === 'due') edit[`due:${w.item}`] = { item: w.item, deadline: now.f, at: today };
-        else edit[`vdue:${w.venue}`] = { venue: w.venue, deadline: now.f, at: today };
+        // 항목 마감에 합쳐 둔 낼 곳의 마감도 함께 옮긴다
+        if (w.venue) edit[`vdue:${w.venue}`] = { venue: w.venue, deadline: now.f, at: today };
         note.push(`캘린더에서 마감 옮김 ${k} → ${now.f}`);
         const fixed = { ...goal, f: now.f, e: now.f };
         if (!same({ ...now, e: now.f }, fixed) && canWrite()) {
