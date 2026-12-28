@@ -219,7 +219,10 @@ export async function gcProbe(env: GCEnv): Promise<Response> {
   try {
     const id = await calendarId(env, tok);
     const ev = await gc(env, tok, `/calendars/${encodeURIComponent(id)}/events?maxResults=2500`);
-    return say(`이어져 있습니다. 「${CAL_NAME}」 ${id}\n일정 ${(ev?.items || []).length}개\n마지막 기록 ${h || '없음'}`);
+    const reps = (ev?.items || []).filter((e: Any) => e.recurrence)
+      .map((e: Any) => `  ${e.summary} ${e.recurrence.join(' | ')}`).join('\n');
+    return say(`이어져 있습니다. 「${CAL_NAME}」 ${id}\n일정 ${(ev?.items || []).length}개\n`
+      + `마지막 기록 ${h || '없음'}\n해마다 일정\n${reps}`);
   } catch (e) {
     return say(`통하지 않습니다\n${e}`);
   }
@@ -417,14 +420,22 @@ function body(k: string, w: Want, withReminders: boolean): Any {
   return b;
 }
 
+/** 되풀이 규칙을 견줄 꼴로. 구글은 줄의 차례를 바꿔 돌려주기도 한다.
+    EXDATE 는 날짜 여덟 자리만 남긴다. 구글이 꼬리를 붙여 돌려줄 때가 있다. */
+const rules = (xs: string[]) => xs.map((x) => {
+  const t = String(x).trim();
+  if (/^EXDATE/i.test(t)) return `EXDATE ${(t.match(/\d{8}/g) || []).sort().join(',')}`;
+  return t.toUpperCase();
+}).sort().join('\n');
+
 /** 살림에 적는 한 줄. 지난 회차에 캘린더에서 본 모습이다. */
 const snap = (ev: Any) => {
   const sp = span(ev);
   return { s: ev.summary || '', f: sp.from, e: sp.to, d: ev.description || '',
-           r: (ev.recurrence || []).join('\n') };
+           r: rules(ev.recurrence || []) };
 };
 const snapOfWant = (w: Want) => ({
-  s: w.summary, f: w.from, e: w.to, d: w.desc, r: w.rule || '' });
+  s: w.summary, f: w.from, e: w.to, d: w.desc, r: rules(w.rule ? w.rule.split('\n') : []) });
 const same = (a: Any, b: Any) =>
   a.s === b.s && a.f === b.f && a.e === b.e && (a.d || '') === (b.d || '') && (a.r || '') === (b.r || '');
 
