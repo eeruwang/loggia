@@ -11,8 +11,9 @@
    하나라도 없으면 조용히 건너뛴다.
 
    판에서 캘린더로 나가는 것 (모두 하루 종일 일정)
-     할 일의 기한          [항목] 할 일            열쇠 <항목>.<지문>
-     항목의 마감           [항목] 마감 제목        열쇠 due:<항목>
+     할 일의 기한          [항목 이름] 할 일       열쇠 <항목>.<지문>
+     항목의 마감           [항목 이름] 마감        열쇠 due:<항목>
+     (항목 이름은 데이터의 short. 없으면 제목)
      낼 곳의 마감          [낼 곳] 이름 마감       열쇠 vdue:<낼 곳>
      해마다 돌아오는 것    [해마다] 이름           열쇠 rep:<낼 곳>:<이름>  (해마다 되풀이)
 
@@ -24,7 +25,7 @@
      마감 일정을 지우면                        마감은 그대로 두고 그 일정만 다시 만들지 않는다.
                                                판에서 마감 날짜가 바뀌면 다시 만든다
      해마다 일정은 판을 따른다. 캘린더에서 고친 것은 되돌린다
-     새로 만든 일정                           제목 머리 [항목] 으로 그 항목의 할 일이 된다.
+     새로 만든 일정                           제목 머리 [항목 이름] 으로 그 항목의 할 일이 된다.
                                                머리가 없거나 맞는 항목이 없으면 새 항목으로
                                                심는다. 다음 갱신 때 Claude 가 자리를 묻는다
 
@@ -264,6 +265,12 @@ function stepsOf(item: Any): Any[] {
   return st.map((x: Any) => (typeof x === 'string' ? { t: x } : { ...x }));
 }
 
+/** 캘린더 제목 머리에 보일 항목 이름. 데이터의 short 를 쓰고, 없으면 제목을 쓴다. */
+function label(it: Any): string {
+  const t = String(it.short || it.title || it.id || '').replace(/[\[\]]/g, '').trim();
+  return t.length > 24 ? `${t.slice(0, 23)}…` : t;
+}
+
 /** 머리의 글로 항목을 찾는다. 아이디가 같으면 그것, 아니면 제목이나 아이디에
     그 글이 든 항목이 하나뿐일 때만. 둘 이상이면 모른다고 한다. */
 function resolve(items: Map<string, Any>, tag: string | null): string | null {
@@ -271,8 +278,11 @@ function resolve(items: Map<string, Any>, tag: string | null): string | null {
   const s = tag.toLowerCase();
   if (items.has(tag)) return tag;
   for (const id of items.keys()) if (id.toLowerCase() === s) return id;
+  // 캘린더에 보이는 이름이 그대로 적혀 있으면 그 항목이다
+  for (const [id, it] of items) if (label(it).toLowerCase() === s) return id;
   const hits = [...items.entries()].filter(([id, it]) =>
-    id.toLowerCase().includes(s) || String(it.title || '').toLowerCase().includes(s));
+    id.toLowerCase().includes(s) || String(it.title || '').toLowerCase().includes(s)
+    || String(it.short || '').toLowerCase().includes(s));
   return hits.length === 1 ? hits[0][0] : null;
 }
 
@@ -311,6 +321,7 @@ interface Want {
   desc: string;
   rule?: string;
   item?: string;           // 할 일과 항목 마감
+  lab?: string;            // 제목 머리에 보일 항목 이름
   venue?: string;          // 낼 곳 마감
   t?: string;              // 할 일의 글
 }
@@ -326,14 +337,14 @@ async function wanted(d: Any, today: string) {
         if (!isDay(x.due)) continue;
         const from = isDay(x.from) && x.from < x.due ? x.from : x.due;
         want.set(`${it.id}.${await fp(x.t)}`, {
-          kind: 'todo', summary: `[${it.id}] ${x.t}`, from, to: x.due,
-          desc: x.memo || '', item: it.id, t: x.t,
+          kind: 'todo', summary: `[${label(it)}] ${x.t}`, from, to: x.due,
+          desc: x.memo || '', item: it.id, t: x.t, lab: label(it),
         });
       }
       const dl = dayOf(it.dates?.deadline);
       if (dl) {
         want.set(`due:${it.id}`, {
-          kind: 'due', summary: `[${it.id}] 마감 ${it.title}`, from: dl, to: dl,
+          kind: 'due', summary: `[${label(it)}] 마감`, from: dl, to: dl,
           desc: isDay(it.dates.deadline) ? '' : `${it.dates.deadline} 중. 날짜는 아직 모른다`,
           item: it.id,
         });
@@ -481,7 +492,8 @@ export async function gcSync(env: GCEnv): Promise<string> {
         if (sp.from && sp.to && sp.from !== sp.to) row.from = sp.from;
         if ((ev.description || '').trim()) row.memo = String(ev.description).trim();
         const nk = `${iid}.${await fp(rest)}`;
-        const b = { summary: `[${iid}] ${rest}`, extendedProperties: { private: { loggia: nk } } };
+        const b = { summary: `[${label(items.get(iid))}] ${rest}`,
+                    extendedProperties: { private: { loggia: nk } } };
         const got = await patch(ev.id, b);
         nowSeen[ev.id] = { k: nk, ...snap(got || { ...ev, ...b }) };
         add[`gc-${ev.id}`] = row;
@@ -500,7 +512,7 @@ export async function gcSync(env: GCEnv): Promise<string> {
         note: `구글 캘린더에서 들어온 일정. 머리 [${tag || ''}] 로 맞는 항목을 찾지 못했다.`
           + ((ev.description || '').trim() ? `\n${String(ev.description).trim()}` : '') };
       if (sp.to) row.deadline = sp.to;
-      const b = { summary: `[${sid}] 마감 ${title}`,
+      const b = { summary: `[${title.slice(0, 24)}] 마감`,
                   extendedProperties: { private: { loggia: `due:${sid}` } } };
       const got = await patch(ev.id, b);
       nowSeen[ev.id] = { k: `due:${sid}`, ...snap(got || { ...ev, ...b }) };
@@ -568,7 +580,8 @@ export async function gcSync(env: GCEnv): Promise<string> {
           add[`gcmv-${ev.id}`] = row;
           const nk = `${iid}.${await fp(text)}`;
           if (canWrite()) {
-            const b = { summary: `[${iid}] ${text}`, extendedProperties: { private: { loggia: nk } } };
+            const b = { summary: `[${label(items.get(iid))}] ${text}`,
+                        extendedProperties: { private: { loggia: nk } } };
             const got = await patch(ev.id, b);
             nowSeen[ev.id] = { k: nk, ...snap(got || { ...ev, ...b }) };
           }
@@ -584,7 +597,7 @@ export async function gcSync(env: GCEnv): Promise<string> {
            일정에도 새 열쇠를 적는다. 머리를 지웠으면 판의 꼴로 되돌려 둔다. */
         const nk = `${w.item}.${await fp(text)}`;
         const b: Any = {};
-        if (`[${w.item}] ${text}` !== now.s) b.summary = `[${w.item}] ${text}`;
+        if (`[${w.lab}] ${text}` !== now.s) b.summary = `[${w.lab}] ${text}`;
         if (nk !== k) b.extendedProperties = { private: { loggia: nk } };
         if (Object.keys(b).length && canWrite()) {
           const got = await patch(ev.id, b);
