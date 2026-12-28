@@ -384,6 +384,19 @@ export async function flush(env: FlushEnv): Promise<string> {
       note.push(`마감 ${iid}`);
       continue;
     }
+    // 낼 곳의 마감. 구글 캘린더에서 날짜를 옮기면 들어온다. 키가 `vdue:<낼 곳>` 다.
+    if (k.startsWith('vdue:')) {
+      const vid = e.venue || k.slice(5);
+      let v: Any | null = null;
+      for (const g of data.venueGroups || []) {
+        for (const x of g.venues || []) if (x.id === vid) v = x;
+      }
+      if (!v) { note.push(`못 찾음 ${vid}`); continue; }
+      if (e.deadline) v.deadline = e.deadline;
+      else delete v.deadline;
+      note.push(`낼 곳 마감 ${vid}`);
+      continue;
+    }
     // 카드에서 다른 칸으로 옮긴 것. 키가 `move:<아이디>` 다.
     if (k.startsWith('move:')) {
       const iid = e.item || k.slice(5);

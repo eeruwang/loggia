@@ -304,6 +304,16 @@ def main():
             iid = e.get('item') or k[5:]
             plan.append(('옮김', iid, e.get('to', ''), '항목을 그 칸으로 옮깁니다'))
             continue
+        # 낼 곳의 마감. 구글 캘린더에서 날짜를 옮기면 들어온다. 키가 `vdue:<낼 곳>` 다.
+        if k.startswith('vdue:'):
+            vid = e.get('venue') or k[5:]
+            v = venue_index.get(vid)
+            if v is None:
+                plan.append(('못 찾음', vid, e.get('deadline', ''), '그런 낼 곳이 없어서 그냥 버립니다'))
+                continue
+            plan.append(('낼 곳 마감', vid, v.get('name', ''),
+                         (v.get('deadline') or '없음') + ' → ' + (e.get('deadline') or '없음')))
+            continue
         # 마감은 할 일이 아니라 항목에 붙는다. 키가 `due:<아이디>` 다.
         if k.startswith('due:'):
             iid = e.get('item') or k[4:]
@@ -409,6 +419,15 @@ def main():
             dest = next((x for x in d.get('sections', []) if x['id'] == to), None)
             if moved and dest:
                 dest.setdefault('items', []).insert(0, moved)
+            continue
+        if k.startswith('vdue:'):
+            v = venue_index.get(e.get('venue') or k[5:])
+            if v is None:
+                continue
+            if e.get('deadline'):
+                v['deadline'] = e['deadline']
+            else:
+                v.pop('deadline', None)
             continue
         if k.startswith('due:'):
             it = find(d, e.get('item') or k[4:])

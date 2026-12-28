@@ -27,6 +27,7 @@
 
 import { flush } from './flush';
 import { ttSync, ttLogin, ttCallback, ttProbe, ttProbe2 } from './ticktick';
+import { gcSync, gcLogin, gcCallback, gcProbe } from './gcal';
 
 interface Env {
   EMAIL: {
@@ -49,6 +50,10 @@ interface Env {
   GITHUB_TOKEN?: string;     // 비밀. 저장소에 쓴다
   GITHUB_REPO?: string;
   GITHUB_API?: string;
+
+  // 구글 캘린더. 둘이 다 있고 /gc/login 으로 한 번 이었으면 다섯 분마다 맞춘다.
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
 
   // 틱틱. 셋이 다 있어야 열 분마다 맞춘다. 없으면 조용히 건너뛴다.
   TICKTICK_TOKEN?: string;
@@ -873,7 +878,13 @@ export default {
       (e) => console.error(`반영하지 못했습니다 ${e}`))
       .then(() => ttSync(env).then(
         (msg) => console.log(msg),
-        (e) => console.error(`틱틱을 맞추지 못했습니다 ${e}`))));
+        (e) => console.error(`틱틱을 맞추지 못했습니다 ${e}`)))
+      // 구글 캘린더는 다섯 분마다. 틱틱 다음에 돈다
+      .then(() => (new Date(c.scheduledTime).getUTCMinutes() % 5 === 0
+        ? gcSync(env as any).then(
+          (msg) => console.log(msg),
+          (e) => console.error(`캘린더를 맞추지 못했습니다 ${e}`))
+        : undefined)));
     ctx.waitUntil(soakJobs(env).then(
       (msg) => console.log(msg),
       (e) => console.error(`공고를 옮기지 못했습니다 ${e}`)));
@@ -890,6 +901,28 @@ export default {
         ? ttLogin(env) : new Response('없습니다', { status: 404 });
     }
     if (u.pathname === '/tt/callback') return ttCallback(env, u);
+    // 구글 캘린더를 잇는 자리. 한 번만 누른다
+    if (u.pathname === '/gc/login') {
+      return u.searchParams.get('k') === env.LEDGER_TOKEN
+        ? gcLogin(env as any) : new Response('없습니다', { status: 404 });
+    }
+    if (u.pathname === '/gc/callback') return gcCallback(env as any, u);
+    if (u.pathname === '/gc/probe') {
+      return u.searchParams.get('k') === env.LEDGER_TOKEN
+        ? gcProbe(env as any) : new Response('없습니다', { status: 404 });
+    }
+    // 다섯 분을 기다리지 않고 지금 캘린더를 맞춰 보고 싶을 때.  GET /gc/sync?k=<PREVIEW_TOKEN>
+    if (u.pathname === '/gc/sync') {
+      if (!env.PREVIEW_TOKEN || u.searchParams.get('k') !== env.PREVIEW_TOKEN) {
+        return new Response('없습니다', { status: 404 });
+      }
+      try {
+        return new Response(await gcSync(env as any), {
+          headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      } catch (e) {
+        return new Response(`캘린더를 맞추지 못했습니다 ${e}`, { status: 500 });
+      }
+    }
     if (u.pathname === '/tt/probe2') {
       return u.searchParams.get('k') === env.LEDGER_TOKEN
         ? ttProbe2(env) : new Response('없습니다', { status: 404 });
