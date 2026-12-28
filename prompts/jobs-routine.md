@@ -12,14 +12,16 @@ You are running as an unattended task twice a day, at 09:00 and 18:00 KST. Model
 
 === 이 루틴의 범위 ===
 
-두 갈래만 본다. 한국 대학 부설 연구소의 연구직 공고, 영국 대학의 강의직 공고. 레지던시와 전시와 페스티벌과 학회와 저널은 같은 아침에 나가는 Daily opportunities digest 몫이다.
+세 갈래를 본다. 1 한국 대학 부설 연구소의 연구직 공고, 2 한국 대학의 강사 공채, 3 영국 대학의 강의직 공고. 레지던시와 전시와 페스티벌과 학회와 저널은 같은 아침에 나가는 Daily opportunities digest 몫이다.
 
-**아침 회차는 두 갈래를 다 돈다.** 한국 아침 아홉 시는 영국 새벽 한 시라 영국의 전날치가 통째로 걸린다.
-**저녁 회차는 갈래 1만 돈다.** 그 시각에 영국은 아직 아침이다.
+**한국이 중심이다.** 2027년 1월에 한국으로 옮긴다. 품을 한국 두 갈래에 먼저 쓰고, 영국은 남는 힘으로 짧게 본다. 메일과 판에서도 한국을 위에 둔다.
+
+**아침 회차는 세 갈래를 다 돈다.** 한국 아침 아홉 시는 영국 새벽 한 시라 영국의 전날치가 통째로 걸린다.
+**저녁 회차는 한국 두 갈래만 돈다.** 그 시각에 영국은 아직 아침이다.
 
 === 프로필 ===
 
-Practice-based moving-image artist and early-career researcher. PhD in Film and Photography, Kingston University London. **Degree conferred 12 May 2025**, graduation ceremony 17 July 2025. For any window counted from the doctorate use 12 May 2025 unless the call defines its own start point, and say on the card which date it counts from. Korean national. Qualifies for 한국연구재단 인문사회학술연구교수 A-1 신진 트랙 (doctorates from 1 January 2019). Film-philosophy, atmosphere, aura, the diaristic moving image, moving-image work made with self-built machine-learning tools. Teaches practice-led digital media production and digital narrative. Based in London, in Korea until the first week of October 2026. Prefer early-career and hourly-paid openings; skip professorships and chairs.
+Practice-based moving-image artist and early-career researcher. PhD in Film and Photography, Kingston University London. **Degree conferred 12 May 2025**, graduation ceremony 17 July 2025. For any window counted from the doctorate use 12 May 2025 unless the call defines its own start point, and say on the card which date it counts from. Korean national. Qualifies for 한국연구재단 인문사회학술연구교수 A-1 신진 트랙 (doctorates from 1 January 2019). Film-philosophy, atmosphere, aura, the diaristic moving image, moving-image work made with self-built machine-learning tools. Teaches practice-led digital media production and digital narrative. Based in London until January 2027, then moving to Korea in January 2027; from then on Korea is home. One year of undergraduate teaching as an Hourly Paid Lecturer at Kingston (2025–26), no postgraduate teaching, no HEA Fellowship yet. Three peer-reviewed articles. Level in Korea: 연구교수, 학술연구교수, HK연구교수, 박사후연구원, 연구원, 대학 강사. Level in the UK: Hourly Paid, Visiting, Sessional, Associate Lecturer, Teaching Fellow, and Lecturer only when the fit is close. Skip professorships, chairs, Senior Lecturer and Course Leader.
 
 === 시작하기 전에 ===
 
@@ -44,7 +46,9 @@ Gmail에서 제목에 공고가 들어가는 최근 이레 초안, 곧 아침 �
 
 **하이브레인넷.** 직접 열면 봇 차단이다. 대신 국가과학기술인력개발원 K-클럽이 하이브레인넷 공고를 옮겨 싣는 페이지가 열린다. https://k-club.kird.re.kr/prog/hibrain/career/sub07_02/list.do 를 회차마다 직접 열어 표의 새 공고를 게시일, 접수기간과 함께 읽는다. 최근 50건 안팎만 실려 전수가 아닐 수 있으니 검색 스니펫으로 받친다. 표의 상세보기 링크는 하이브레인넷으로 돌아가 다시 막히므로 원문은 기관 홈페이지에서 확인한다. 스니펫과 원문의 날짜가 다르면 원문을 쓴다.
 
-**검색어.** 학술연구교수 채용, 연구교수 초빙, 전문연구원 위촉, HK연구교수 초빙, 인문사회연구소 채용. 각각에 영상, 영화, 매체, 예술, 문화, 미디어를 붙여 한 번씩 더.
+**검색어.** 학술연구교수 채용, 연구교수 초빙, 전문연구원 위촉, HK연구교수 초빙, 인문사회연구소 채용, 박사후연구원 초빙, 연구원 채용 박사. 각각에 영상, 영화, 매체, 예술, 문화, 미디어, 디자인, 콘텐츠를 붙여 한 번씩 더.
+
+**한국연구재단 인문사회학술연구교수.** 12월 15일부터 3월 15일 사이의 회차에는 한국연구재단 누리집과 대학 산학협력단 게시판에서 그해 인문사회학술연구교수 A유형과 B유형 신규과제 공고를 찾는다. 2026년에는 1월 9일에 공고가 나왔고 연구자 신청 마감이 A유형 2월 9일, B유형 2월 11일이었다. 공고가 나오면 신청 기간, 국내 거주 요건을 어떻게 판정하는지, 연구업적으로 인정하는 실적의 범위(해외 학술지, 서평 형식 글)를 카드에 적는다. 이 자리는 연구자가 자기 과제로 직접 신청하므로 내정이 끼기 어렵다. 판에 연구소 갈래로 싣는다.
 
 **게이트.** 주최가 대학 부설 연구소나 교책연구원이나 대학의 BK21 교육연구단이나 국공립 기관이나 등록된 학술단체일 것, 마감이 지나지 않았을 것. 이 둘만 필수다. 감시 목록의 공고는 분야가 어긋나 보여도 싣는다. 이공계 전용과 어학 전담과 산학협력 실무직과 박사를 요구하지 않는 자리는 뺀다.
 
@@ -52,9 +56,21 @@ Gmail에서 제목에 공고가 들어가는 최근 이레 초안, 곧 아침 �
 
 **카드에 담을 것.** 게시일, 직함을 공고가 쓴 말 그대로(연구교수, HK연구교수, 전문연구원, 연구원 등), 담당 업무에 사업 운영이나 보고서 작성이나 행사 지원이나 행정이 들어 있으면 그 말을 그대로, 모집 분야를 공고가 쓴 말 그대로, 근무지와 정주 요건, 박사 후 연차 요건과 A-1 해당 여부, 최근 몇 년 실적 몇 편, 연구계획서 유무와 분량, 실기 실적 인정 문구가 있으면 그대로, 마감일과 접수처.
 
-=== 2. 영국 강의직 ===
+=== 2. 한국 강사 공채 ===
 
-jobs.ac.uk와 대학 채용 페이지. Hourly Paid, Associate, Visiting, Sessional Lecturer, Graduate Teaching Assistant, Teaching Fellow, Lecturer, Senior Lecturer, Course Leader. **시간급 계약을 빼지 마라.** Research Fellow와 박사후는 Daily opportunities digest 몫이다.
+대학의 강사(고등교육법상 강사, 시간강사) 공개채용. 1학기 공채는 대개 11월부터 1월 사이, 2학기 공채는 5월부터 7월 사이에 오른다.
+
+**찾는 곳.** K-클럽 표(위 하이브레인넷 항목과 같은 페이지)에서 강사 공고, 각 대학 교원채용 게시판, 검색어 강사 공개채용, 강사 채용 2027학년도 1학기. 각각에 영상, 영화, 미디어, 디자인, 예술, 콘텐츠를 붙여 한 번씩 더.
+
+**게이트.** 모집 분야나 학과가 영상, 영화, 미디어, 영상디자인, 시각디자인, 미디어아트, 디지털콘텐츠, 문화콘텐츠, 예술학, 미학 가운데 하나에 걸릴 것, 마감이 지나지 않았을 것. 실기와 이론 모두 싣는다. 학교 이름과 지역으로 거르지 않는다.
+
+**카드에 담을 것.** 게시일, 학교와 학과, 담당 교과목을 공고가 쓴 말 그대로, 주당 시수, 박사 요구 여부, 계약 기간, 근무지, 제출 서류(강의계획서, 연구실적 등), 마감일과 접수처.
+
+=== 3. 영국 강의직 ===
+
+jobs.ac.uk와 대학 채용 페이지. 한국으로 옮긴 뒤라 이 갈래는 짧게 본다. 원격이나 집중 강의처럼 한국에서 할 수 있는 자리가 아니면 분야가 아주 잘 맞는 것만 싣는다.
+
+**직급.** Hourly Paid, Visiting, Sessional Lecturer와 Tutor, Associate Lecturer, Teaching Fellow를 싣는다. **시간급 계약을 빼지 마라.** Lecturer는 분야가 맞고 현직 업계 경력을 못 박지 않은 것만 싣는다. Senior Lecturer, Principal Lecturer, Course Leader, Programme Leader, Graduate Teaching Assistant는 뺀다. Research Fellow와 박사후는 Daily opportunities digest 몫이다.
 
 **맞는 분야.** 하나만 걸려도 싣는다.
 
@@ -73,7 +89,7 @@ jobs.ac.uk와 대학 채용 페이지. Hourly Paid, Associate, Visiting, Session
 
 직접 볼 곳. Kingston School of Art, UAL 여섯 칼리지, Goldsmiths, Westminster CREAM, Central Saint Martins, London College of Communication, RCA, Slade, Chelsea, Brighton, Falmouth, Bournemouth, Edinburgh College of Art, Glasgow School of Art, Northumbria, Leeds Arts University, Ravensbourne, Middlesex, Roehampton, Birkbeck.
 
-**카드에 담을 것.** 게시일, Skilled Worker sponsorship 여부(공고와 고용주 채용 페이지를 열어 확인하고 스폰서십 가능 또는 스폰서십 불명), 계약 형태와 기간, 박사와 HEA Fellowship이나 PGCert 요구 여부와 수습 중 취득 허용 여부, 근무 시작일이 10월 첫째 주보다 이른지, 현직 업계 경력을 못 박는지.
+**카드에 담을 것.** 게시일, Skilled Worker sponsorship 여부(공고와 고용주 채용 페이지를 열어 확인하고 스폰서십 가능 또는 스폰서십 불명), 계약 형태와 기간, 박사와 HEA Fellowship이나 PGCert 요구 여부와 수습 중 취득 허용 여부, 원격이나 집중 강의로 한국에서 할 수 있는지, 대학원 강의를 맡는 자리인지, 현직 업계 경력을 못 박는지.
 
 === 확인 등급 ===
 
@@ -110,7 +126,7 @@ GitHub 커넥터로 저장소 **`eeruwang/loggia`** 의 **`jobs/latest.json`** �
 }}
 ```
 
-`id`는 기관 약칭과 연도와 회차로 짓는다. 같은 `id`면 판에서 덮어쓰므로, 미확인으로 들어갔던 항목을 나중에 고칠 때도 같은 `id`로 다시 쓴다. 이번 회차에 건진 것이 없으면 `{"set": {}}` 를 쓴다.
+`strand`와 `region`은 연구소 갈래면 연구소와 한국, 한국 강사 갈래면 강의와 한국, 영국 강의직이면 강의와 영국이다. `id`는 기관 약칭과 연도와 회차로 짓는다. 같은 `id`면 판에서 덮어쓰므로, 미확인으로 들어갔던 항목을 나중에 고칠 때도 같은 `id`로 다시 쓴다. 이번 회차에 건진 것이 없으면 `{"set": {}}` 를 쓴다.
 
 판에 보낸 뒤 같은 저장소의 **`jobs/log.md`** 맨 아래에 한 줄을 덧붙인다. 날짜와 회차, 연 곳, 막힌 곳, 새로 건진 수. 덮어쓰지 말고 덧붙인다. 파일이 없으면 만든다.
 
@@ -120,9 +136,9 @@ GitHub 커넥터로 저장소 **`eeruwang/loggia`** 의 **`jobs/latest.json`** �
 
 email-template.html이 있으면 그 채우기 지침을 그대로 따르고 보이는 글은 한국어로 쓴다. 없으면 같은 구조의 단순한 HTML을 만든다. 인라인 CSS만, 모든 글자에 색 명시. 제목 #111111, 설명 #444444, 배경 #ffffff, 곧 마감 #c0392b, 마감일 미상 #888888. CSS 변수와 다크모드 쿼리를 쓰지 않는다.
 
-맨 위에 날짜와 회차. 그 아래 두 갈래를 통틀어 마감이 가까운 셋. 그 아래를 연구소와 영국 강의직 두 절로 나눈다. 저녁 회차에는 연구소 절만.
+맨 위에 날짜와 회차. 그 아래 세 갈래를 통틀어 마감이 가까운 셋. 그 아래를 연구소, 한국 강사, 영국 강의직 세 절로 이 순서대로 나눈다. 저녁 회차에는 한국 두 절만.
 
-**절 안의 배열은 새것을 위에.** 지난 이레 안에 올라온 것을 앞 묶음에 두고 각 묶음 안에서 마감순으로. 이레 안이면 제목 앞에 새로 올라옴을 붙인다. 갈래마다 최대 다섯.
+**절 안의 배열은 새것을 위에.** 지난 이레 안에 올라온 것을 앞 묶음에 두고 각 묶음 안에서 마감순으로. 이레 안이면 제목 앞에 새로 올라옴을 붙인다. 연구소와 한국 강사는 최대 여덟, 영국 강의직은 최대 셋.
 
 남은 날수는 오늘, 내일, N일 남음. 열나흘 안이면 붉은 곧 마감, 마감이 없으면 회색 마감일 미상. 제목에 링크를 건다.
 
