@@ -27,6 +27,7 @@
 
 import { flush } from './flush';
 import { ttSync, ttLogin, ttCallback, ttProbe, ttProbe2 } from './ticktick';
+import { soakTicks } from './ticks';
 import { gcSync, gcLogin, gcCallback, gcProbe } from './gcal';
 
 interface Env {
@@ -873,7 +874,12 @@ export default {
     }
     // 차례가 있다. 장부를 먼저 데이터에 옮기고 나서 틱틱을 본다.
     // 거꾸로 하면 아직 반영되지 않은 판을 틱틱과 견주어 헛일을 한다.
-    ctx.waitUntil(flush(env).then(
+    // 위젯에서 누른 표시를 맨 먼저 장부로 걷는다. 그래야 같은 회차의 flush 가 옮긴다.
+    // 걷다 실패해도 뒤의 일은 그대로 돈다.
+    ctx.waitUntil(soakTicks(env).then(
+      (msg) => console.log(msg),
+      (e) => console.error(`위젯 표시를 걷지 못했습니다 ${e}`))
+      .then(() => flush(env)).then(
       (msg) => console.log(msg),
       (e) => console.error(`반영하지 못했습니다 ${e}`))
       .then(() => ttSync(env).then(
