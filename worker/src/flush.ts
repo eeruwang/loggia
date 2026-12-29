@@ -481,7 +481,7 @@ export async function flush(env: FlushEnv): Promise<string> {
     note.push(`추가 ${a.item}`);
   }
 
-  /* 새 항목을 세운다. 자리는 시작 전 칸이고, 첫 걸음 하나를 함께 놓는다.
+  /* 새 항목을 세운다. 자리는 시작 전 칸이고, 첫 할 일 하나를 함께 넣는다.
      걸음이 없으면 틱틱에 어버이가 서지 않아 손이 닿지 않는다. */
   const later = (data.sections || []).find((x: Any) => x.id === 'later');
   for (const sid of seedKeys) {
@@ -492,7 +492,7 @@ export async function flush(env: FlushEnv): Promise<string> {
     const it: Any = {
       id: sid, title: row.title || sid, kind: row.kind || '미정',
       status: '미착수', dates: { touched: when },
-      steps: (row.steps && row.steps.length) ? row.steps : [row.step || '첫 걸음 정하기'],
+      steps: (row.steps && row.steps.length) ? row.steps : [row.step || '첫 할 일 정하기'],
     };
     if (row.deadline) it.dates.deadline = row.deadline;
     if (row.venue) it.venue = row.venue;
