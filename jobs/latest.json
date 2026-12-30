@@ -1,22 +1,104 @@
-{"set": {
-  "newcastle-fineart-2026-1": {
-    "id": "newcastle-fineart-2026-1",
-    "strand": "영국 강의직",
-    "region": "영국",
-    "title": "Newcastle University, Lecturer in Fine Art (0.6 FTE)",
-    "url": "https://www.jobs.ac.uk/job/DTU539/lecturer-in-fine-art",
-    "posted": "2026-12-01",
-    "deadline": "2027-01-03",
-    "note": "작가 무빙이미지, 디지털 아트와 신기술 실천 우대. BA와 MFA 지도, 정규 0.6 FTE, 2027년 봄 시작. 작업 기록 링크 제출. 박사와 HEA 요건은 공고 본문에 없음. 스폰서십 불명(시간제라 기준 급여 미달 가능)"
-  },
-  "leedsarts-2026-2": {
-    "id": "leedsarts-2026-2",
-    "strand": "영국 강의직",
-    "region": "영국",
-    "title": "Leeds Arts University, Visiting Lecturers (BA Digital Marketing)",
-    "url": "https://www.jobs.ac.uk/job/DTZ952/visiting-lecturers-ba-hons-digital-marketing",
-    "posted": "2026-12-17",
-    "deadline": "2027-01-03",
-    "note": "시간급 £44.87 강사 풀, 과제별 단기 계약. 소셜미디어와 콘텐츠 마케팅 포함, 디지털 마케팅 전문성 필수. 학부 강의 경력 우대, 박사 요건 없음. 리즈 통근 선호, 면접 1/22 원격, 스폰서십 불명"
+{
+  "set": {
+    "handong-gangsa-2027-1": {
+      "id": "handong-gangsa-2027-1",
+      "strand": "강의",
+      "region": "한국",
+      "title": "한동대학교 2027학년도 1학기 강사 초빙",
+      "url": "https://www.jinhakpro.com/recruit/52396",
+      "posted": "",
+      "deadline": "",
+      "note": "미확인. 진학프로 목록의 검색 요약에서 모집 분야에 시각디자인, 산업디자인, 디자인일반이 든 것만 읽음. 마감 표시 D-5가 보이나 기준일을 몰라 이미 닫혔을 수 있음. 담당 교과목, 시수, 박사 요건은 모름. 근무지 경북 포항"
+    },
+    "jbnu-kent-gangsa-2027-1": {
+      "id": "jbnu-kent-gangsa-2027-1",
+      "strand": "강의",
+      "region": "한국",
+      "title": "전북대학교 남원글로컬캠퍼스 K-엔터테인먼트학과, 2027학년도 1학기 비전임교원(강사) 채용",
+      "url": "https://www.jbnu.ac.kr/",
+      "posted": "2026-12-24",
+      "deadline": "",
+      "note": "미확인. 검색 요약에서 제목과 게시일만 읽음. 진학프로 표기로는 12/28부터이고 마감일은 못 읽음. 외국인 유학생 대상 학과. 교과목, 시수, 박사 요건, 실제 근무지는 모름. 전북대 교내채용 목록에서 제목으로 찾을 것"
+    },
+    "gachon-mediacomm-gangsa-2027-1": {
+      "id": "gachon-mediacomm-gangsa-2027-1",
+      "strand": "강의",
+      "region": "한국",
+      "title": "가천대학교 미디어커뮤니케이션학과, 2027학년도 1학기 강사 및 비전임교원 채용",
+      "url": "https://kabs.or.kr/",
+      "posted": "2026-12-23",
+      "deadline": "",
+      "note": "미확인. 한국방송학회에 옮겨 실린 제목과 게시일만 검색 요약으로 읽음. 마감일, 담당 과목, 박사 요건은 모름. 지난 학기 공고에는 영상편집실습이 비전임교원 과목으로 있었음. 방송학회 외부공지나 가천대 교원채용 목록에서 제목으로 찾을 것"
+    },
+    "dongguk-gangsa-2027-1": {
+      "id": "dongguk-gangsa-2027-1",
+      "strand": "강의",
+      "region": "한국",
+      "title": "동국대학교(서울) 2027학년도 1학기 강사 공개채용",
+      "url": "https://www.dongguk.edu/article/PROFHIRE/detail/26767407",
+      "posted": "2026-12-24",
+      "deadline": "2027-01-04",
+      "note": "17시 마감. 117강좌 가운데 영상대학원 영상이미지심화분석세미나, 시각효과와 AI, 융복합콘텐츠1, 영화영상학과 영화학입문, 미술학부 영상연구, 미디어커뮤니케이션 영상제작입문, 철학과 미학의이해, 문화학술원 AI창작과문화기획. 주관대학 하나만 골라 주 6시간 이내. 박사 또는 학사 이상에 교육연구경력 3년. 2027.3.1부터 1년, 3년까지 재임용 절차 보장. 강의계획서와 학위증명 제출, 온라인 접수"
+    },
+    "kuma-gangsa-2027-1": {
+      "id": "kuma-gangsa-2027-1",
+      "strand": "강의",
+      "region": "한국",
+      "title": "한국영상대학교 2027학년도 1학기 강사·겸임교원 초빙",
+      "url": "https://www.jinhakpro.com/recruit/52307",
+      "posted": "2026-12-23",
+      "deadline": "2026-12-31",
+      "note": "미확인. K-클럽 표만 읽음. 접수 12/23~12/31, 근무지 세종. 모집 학과와 담당 교과목, 시수, 박사 요건은 못 읽음"
+    },
+    "skuniv-grad-gangsa-2027-1": {
+      "id": "skuniv-grad-gangsa-2027-1",
+      "strand": "강의",
+      "region": "한국",
+      "title": "서경대학교 대학원 2027학년도 1학기 강사채용",
+      "url": "https://grad.skuniv.ac.kr/notice/27740",
+      "posted": "2026-12-22",
+      "deadline": "2027-01-05",
+      "note": "미확인. 검색 요약만 읽음(게시일도 요약 기준). 접수 12/29 10시~1/5 16시 온라인. 학과별 채용분야는 첨부 PDF에 있어 영상, 디자인 분야가 있는지 못 읽음. 임용 2027.3.1부터 1년"
+    },
+    "hycu-gangsa-2027-1": {
+      "id": "hycu-gangsa-2027-1",
+      "strand": "강의",
+      "region": "한국",
+      "title": "한양사이버대학교 2027년 1학기 비전임교원(강사) 초빙 1차",
+      "url": "https://www.hibrain.net/recruitment/recruits/3610955",
+      "posted": "2026-12-28",
+      "deadline": "2027-01-05",
+      "note": "미확인. K-클럽 표만 읽음. 접수 12/28~1/5, 근무지 서울. 모집 분야와 교과목, 박사 요건은 못 읽음. 디자인학부가 있는 학교"
+    },
+    "ewha-ssk-media-2026-1": {
+      "id": "ewha-ssk-media-2026-1",
+      "strand": "연구소",
+      "region": "한국",
+      "title": "이화여자대학교 커뮤니케이션·미디어학부 SSK 연구팀, 박사후연구원",
+      "url": "https://comm.or.kr/news/contest/1000011992",
+      "posted": "2026-10-22",
+      "deadline": "",
+      "note": "미확인. 검색 요약만 읽음. 채용 시까지 접수이나 임용 예정일이 11월 1일 또는 12월 1일로 보여 이미 찼을 수 있음. 1명, 1년 계약 연장 가능, 연 3600만 원 내외. 커뮤니케이션과 미디어 전문성 있는 박사, 어린이와 미디어 연구 우대. 담당 업무는 못 읽음"
+    },
+    "ucl-slade-arttech-2026-1": {
+      "id": "ucl-slade-arttech-2026-1",
+      "strand": "강의",
+      "region": "영국",
+      "title": "UCL Slade School of Fine Art, Lecturer in Art and Technology",
+      "url": "https://www.jobs.ac.uk/job/DUB739/lecturer-in-art-and-technology",
+      "posted": "2026-12-23",
+      "deadline": "2027-01-31",
+      "note": "컴퓨팅이나 기술 기반 작가, 설치와 오브제 등 물질적 형식 중심. 정규 전일제, 2027년 8월부터. 석사, 전시 이력, 강의 경력, REF 실적 필수. 포트폴리오 15쪽과 연구 진술서. 면접 3/12 예정. 스폰서십 불명, 직무기술서는 못 엶"
+    },
+    "eca-art-tutor-2026-1": {
+      "id": "eca-art-tutor-2026-1",
+      "strand": "강의",
+      "region": "영국",
+      "title": "Edinburgh College of Art, Tutor (Contemporary Fine Art, 시간제)",
+      "url": "https://www.jobs.ac.uk/job/DTZ604/tutor",
+      "posted": "2026-12-16",
+      "deadline": "2027-01-05",
+      "note": "현역 작가, 이론가, 연구자 대상. 순수미술 학부와 석사 강의, 개별 지도, 워크숍. 2026-27학년도 최소 150시간 보장, 무기한 계약. 무빙이미지 언급 없음. 박사와 HEA 요건은 공고 본문에 없음. 스폰서십 불명"
+    }
   }
-}}
+}
