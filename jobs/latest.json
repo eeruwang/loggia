@@ -1,5 +1,15 @@
 {
   "set": {
+    "inu-gangsa-2027-1b": {
+      "id": "inu-gangsa-2027-1b",
+      "strand": "강의",
+      "region": "한국",
+      "title": "인천대학교 2027학년도 1학기 강사 공개채용(2차)",
+      "url": "https://professor.inu.ac.kr/professor/5971/subview.do",
+      "posted": "2026-12-24",
+      "deadline": "",
+      "note": "미확인. 교수채용 목록의 검색 요약에서 제목과 게시일만 읽음. 접수기간을 몰라 이미 닫혔을 수 있음. 모집 학과, 교과목, 시수, 박사 요건은 모름. 디자인학부와 공연예술학과가 있는 학교. 목록에서 제목으로 찾을 것"
+    },
     "jbnu-inmun-2027-1": {
       "id": "jbnu-inmun-2027-1",
       "strand": "연구소",
