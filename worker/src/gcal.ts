@@ -249,10 +249,26 @@ const dayOf = (s: Any): string | null => {
   return null;
 };
 
+/** 시각이 있는 일정의 날짜. 일정에 시간대가 적혀 있으면 그 시간대의 날짜로 읽는다.
+    몬트리올 토요일 오전 11시는 서울에서는 일요일 0시라, 구글이 캘린더 시간대로 돌려준
+    글자를 앞에서 자르기만 하면 판의 날짜가 하루 밀린다. */
+function dayIn(x: Any): string | null {
+  const dt = x?.dateTime;
+  if (!dt) return null;
+  if (x.timeZone) {
+    try {
+      const p = new Intl.DateTimeFormat('en-CA', { timeZone: x.timeZone,
+        year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(dt));
+      if (isDay(p)) return p;
+    } catch { /* 모르는 시간대면 아래로 */ }
+  }
+  return String(dt).slice(0, 10) || null;
+}
+
 /** 일정의 시작일과 끝날. 하루 종일 일정은 끝이 다음 날이라 하루를 뺀다. */
 function span(ev: Any): { from: string | null; to: string | null } {
-  const s = ev.start?.date || (ev.start?.dateTime || '').slice(0, 10) || null;
-  let e = ev.end?.date ? plus(ev.end.date, -1) : ((ev.end?.dateTime || '').slice(0, 10) || s);
+  const s = ev.start?.date || dayIn(ev.start) || null;
+  let e = ev.end?.date ? plus(ev.end.date, -1) : (dayIn(ev.end) || s);
   if (e && s && e < s) e = s;
   return { from: s, to: e };
 }
