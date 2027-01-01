@@ -429,6 +429,23 @@ const rules = (xs: string[]) => xs.map((x) => {
 }).sort().join('\n');
 
 /** 살림에 적는 한 줄. 지난 회차에 캘린더에서 본 모습이다. */
+/** 이미 있는 일정을 판에 맞출 때 보내는 몸.
+    시각이 있는 일정은 날짜가 판과 같으면 시각을 그대로 둔다. 날짜가 다르면 하루 종일
+    일정으로 바꾸는데, 이때 dateTime 을 비우지 않고 date 만 보내면 구글이 400
+    「Invalid start time」으로 물리고 그 회차 전체가 멈춘다. */
+function bodyFor(ev: Any, k: string, w: Want): Any {
+  const b = body(k, w, false);
+  if (!ev?.start?.dateTime && !ev?.end?.dateTime) return b;
+  const sp = span(ev);
+  if (sp.from === w.from && sp.to === (w.to || w.from)) {
+    delete b.start; delete b.end; delete b.transparency;
+    return b;
+  }
+  b.start = { date: w.from, dateTime: null, timeZone: null };
+  b.end = { date: plus(w.to || w.from!, 1), dateTime: null, timeZone: null };
+  return b;
+}
+
 const snap = (ev: Any) => {
   const sp = span(ev);
   return { s: ev.summary || '', f: sp.from, e: sp.to, d: ev.description || '',
@@ -566,7 +583,7 @@ export async function gcSync(env: GCEnv): Promise<string> {
       const c = [...want.entries()].find(([ck, cw]) => cw.kind === 'todo' && cw.item === iid
         && !evKeys.has(ck) && !here.has(ck) && cw.to === sp.to);
       if (c && canWrite()) {
-        const got = await patch(ev.id, body(c[0], c[1], false));
+        const got = await patch(ev.id, bodyFor(ev, c[0], c[1]));
         nowSeen[ev.id] = { k: c[0], ...snap(got || ev) };
         here.add(c[0]);
         note.push(`열쇠 옮김 ${k} → ${c[0]}`);
@@ -661,7 +678,7 @@ export async function gcSync(env: GCEnv): Promise<string> {
 
     // 판에서 고쳤다. 캘린더를 판에 맞춘다
     if (canWrite()) {
-      const b = body(k, w, false);
+      const b = bodyFor(ev, k, w);
       const got = await patch(ev.id, b);
       nowSeen[ev.id] = { k, ...snap(got || { ...ev, ...b }) };
       note.push(`판에서 고침 ${k}`);
